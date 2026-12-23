@@ -1,19 +1,719 @@
-:root{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17233b;background:#f3f6fb;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}.app{display:flex;min-height:100vh}aside{width:240px;flex:0 0 240px;background:#14243f;color:white;padding:30px 18px;display:flex;flex-direction:column;gap:10px}aside h2{font-size:22px;margin:0}aside p{font-size:11px;letter-spacing:.15em;color:#a7b8d3;margin:0 0 25px}aside button{border:0;background:transparent;color:#e8effc;text-align:left;padding:13px;border-radius:10px}aside button:hover,aside button:focus-visible{background:#2b4060}.asidefoot{margin-top:auto;font-size:12px;line-height:1.8;color:#a7b8d3}main{flex:1;min-width:0}header{height:64px;padding:0 35px;background:white;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.06em;color:#64748b}.content{width:min(1200px,100%);margin:0 auto;padding:30px 35px 45px}.content h1{font-size:clamp(25px,3vw,34px);margin:0 0 6px}.sub,.hint,.settingsIntro{color:#64748b;font-size:14px;line-height:1.55}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:25px 0}.stats>div,.card{background:#fff;border:1px solid #e1e8f1;border-radius:16px;box-shadow:0 4px 18px #20304b08}.stats>div{padding:18px 22px}.stats small{display:block;font-size:11px;letter-spacing:.08em;color:#718096}.stats strong{display:block;font-size:26px;margin-top:5px}.practiceLayout{display:flex;flex-direction:column;gap:24px}.card{padding:26px}.card h3{margin:0 0 16px}.settingsCard{width:100%}.settingsIntro{margin:-7px 0 16px}.settingsCard>label{display:inline-block;font-size:11px;font-weight:750;color:#64748b;letter-spacing:.07em;margin:8px 10px 8px 0}.settingsCard select{width:min(100%,270px);margin:0 20px 12px 0;border:1px solid #cbd5e1;background:#fff;border-radius:9px;padding:10px}.primary,.secondary{border-radius:9px;padding:11px 17px;font-weight:650;border:1px solid #cbd5e1}.primary{background:#2459d3;color:white;border-color:#2459d3}.secondary{background:#fff;color:#254369}.primary:hover{background:#1948b6}.secondary:hover{background:#f1f5fb}.settingsCard>button{margin:6px 8px 8px 0}.focusHint{color:#345b99;font-size:13px;margin-top:10px}.hint{margin-bottom:0}.questionWide{width:100%;min-height:450px;padding:clamp(22px,3vw,40px)}.question .top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#64748b;font-size:13px;margin-bottom:15px}.badge{background:#eaf1ff;color:#2252aa;padding:7px 11px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:.07em}.questionWide>h3{font-size:clamp(21px,2.4vw,29px);line-height:1.35;max-width:900px;margin:12px 0}.option{display:flex;align-items:center;gap:15px;width:100%;text-align:left;background:#fff;border:1px solid #d6dfec;border-radius:12px;padding:16px 18px;margin:11px 0;color:#26364c;line-height:1.5}.option b{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:8px;background:#edf2fa;color:#34557c}.option:hover:not(:disabled){border-color:#6c96e7;background:#f7faff}.option.picked{border-color:#2459d3;background:#edf4ff}.option.right{border-color:#16a36a;background:#eafaf1}.feedback{margin-top:20px;padding:17px;background:#f1f7ff;border-radius:12px;line-height:1.6}.feedback a{color:#2459d3}.actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:25px}.empty{text-align:center;padding:55px 12px}.row{display:flex;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid #e7edf5}.row span{min-width:210px}.row small{display:block;color:#718096}.track{height:9px;flex:1;background:#e5eaf3;border-radius:10px;overflow:hidden}.track div{height:100%;background:#2459d3}.backup{margin:25px 0;padding:18px;background:#f7f9fd;border-radius:12px}.importLabel{display:block;margin-top:14px}footer{margin-top:25px;color:#7c899e;font-size:12px}@media(max-width:800px){.app{display:block}aside{width:100%;padding:16px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center}aside h2{font-size:18px}aside p,.asidefoot{display:none}aside button{font-size:13px;padding:10px}header{padding:0 18px}.content{padding:22px 16px}.card{padding:20px}.stats{gap:8px}.stats>div{padding:14px}.stats strong{font-size:22px}.settingsCard select{display:block;width:100%;max-width:none}.settingsCard>label{display:block}.row span{min-width:125px}}@media(max-width:420px){header{font-size:10px}.questionWide{padding:18px}.option{padding:12px}.stats small{font-size:9px}}
+:root {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #17233b;
+    background: #f3f6fb;
+    font-synthesis: none
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0
+}
+
+button,
+select,
+input {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .5
+}
+
+.app {
+    display: flex;
+    min-height: 100vh
+}
+
+aside {
+    width: 240px;
+    flex: 0 0 240px;
+    background: #14243f;
+    color: white;
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+aside h2 {
+    font-size: 22px;
+    margin: 0
+}
+
+aside p {
+    font-size: 11px;
+    letter-spacing: .15em;
+    color: #a7b8d3;
+    margin: 0 0 25px
+}
+
+aside button {
+    border: 0;
+    background: transparent;
+    color: #e8effc;
+    text-align: left;
+    padding: 13px;
+    border-radius: 10px
+}
+
+aside button:hover,
+aside button:focus-visible {
+    background: #2b4060
+}
+
+.asidefoot {
+    margin-top: auto;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #a7b8d3
+}
+
+main {
+    flex: 1;
+    min-width: 0
+}
+
+header {
+    height: 64px;
+    padding: 0 35px;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    color: #64748b
+}
+
+.content {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    padding: 30px 35px 45px
+}
+
+.content h1 {
+    font-size: clamp(25px, 3vw, 34px);
+    margin: 0 0 6px
+}
+
+.sub,
+.hint,
+.settingsIntro {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.55
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 25px 0
+}
+
+.stats>div,
+.card {
+    background: #fff;
+    border: 1px solid #e1e8f1;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px #20304b08
+}
+
+.stats>div {
+    padding: 18px 22px
+}
+
+.stats small {
+    display: block;
+    font-size: 11px;
+    letter-spacing: .08em;
+    color: #718096
+}
+
+.stats strong {
+    display: block;
+    font-size: 26px;
+    margin-top: 5px
+}
+
+.practiceLayout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px
+}
+
+.card {
+    padding: 26px
+}
+
+.card h3 {
+    margin: 0 0 16px
+}
+
+.settingsCard {
+    width: 100%
+}
+
+.settingsIntro {
+    margin: -7px 0 16px
+}
+
+.settingsCard>label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 750;
+    color: #64748b;
+    letter-spacing: .07em;
+    margin: 8px 10px 8px 0
+}
+
+.settingsCard select {
+    width: min(100%, 270px);
+    margin: 0 20px 12px 0;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    border-radius: 9px;
+    padding: 10px
+}
+
+.primary,
+.secondary {
+    border-radius: 9px;
+    padding: 11px 17px;
+    font-weight: 650;
+    border: 1px solid #cbd5e1
+}
+
+.primary {
+    background: #2459d3;
+    color: white;
+    border-color: #2459d3
+}
+
+.secondary {
+    background: #fff;
+    color: #254369
+}
+
+.primary:hover {
+    background: #1948b6
+}
+
+.secondary:hover {
+    background: #f1f5fb
+}
+
+.settingsCard>button {
+    margin: 6px 8px 8px 0
+}
+
+.focusHint {
+    color: #345b99;
+    font-size: 13px;
+    margin-top: 10px
+}
+
+.hint {
+    margin-bottom: 0
+}
+
+.questionWide {
+    width: 100%;
+    min-height: 450px;
+    padding: clamp(22px, 3vw, 40px)
+}
+
+.question .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 15px
+}
+
+.badge {
+    background: #eaf1ff;
+    color: #2252aa;
+    padding: 7px 11px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .07em
+}
+
+.questionWide>h3 {
+    font-size: clamp(21px, 2.4vw, 29px);
+    line-height: 1.35;
+    max-width: 900px;
+    margin: 12px 0
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #d6dfec;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 11px 0;
+    color: #26364c;
+    line-height: 1.5
+}
+
+.option b {
+    display: grid;
+    place-items: center;
+    flex: 0 0 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #edf2fa;
+    color: #34557c
+}
+
+.option:hover:not(:disabled) {
+    border-color: #6c96e7;
+    background: #f7faff
+}
+
+.option.picked {
+    border-color: #2459d3;
+    background: #edf4ff
+}
+
+.option.right {
+    border-color: #16a36a;
+    background: #eafaf1
+}
+
+.feedback {
+    margin-top: 20px;
+    padding: 17px;
+    background: #f1f7ff;
+    border-radius: 12px;
+    line-height: 1.6
+}
+
+.feedback a {
+    color: #2459d3
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px
+}
+
+.empty {
+    text-align: center;
+    padding: 55px 12px
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e7edf5
+}
+
+.row span {
+    min-width: 210px
+}
+
+.row small {
+    display: block;
+    color: #718096
+}
+
+.track {
+    height: 9px;
+    flex: 1;
+    background: #e5eaf3;
+    border-radius: 10px;
+    overflow: hidden
+}
+
+.track div {
+    height: 100%;
+    background: #2459d3
+}
+
+.backup {
+    margin: 25px 0;
+    padding: 18px;
+    background: #f7f9fd;
+    border-radius: 12px
+}
+
+.importLabel {
+    display: block;
+    margin-top: 14px
+}
+
+footer {
+    margin-top: 25px;
+    color: #7c899e;
+    font-size: 12px
+}
+
+@media(max-width:800px) {
+    .app {
+        display: block
+    }
+
+    aside {
+        width: 100%;
+        padding: 16px;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center
+    }
+
+    aside h2 {
+        font-size: 18px
+    }
+
+    aside p,
+    .asidefoot {
+        display: none
+    }
+
+    aside button {
+        font-size: 13px;
+        padding: 10px
+    }
+
+    header {
+        padding: 0 18px
+    }
+
+    .content {
+        padding: 22px 16px
+    }
+
+    .card {
+        padding: 20px
+    }
+
+    .stats {
+        gap: 8px
+    }
+
+    .stats>div {
+        padding: 14px
+    }
+
+    .stats strong {
+        font-size: 22px
+    }
+
+    .settingsCard select {
+        display: block;
+        width: 100%;
+        max-width: none
+    }
+
+    .settingsCard>label {
+        display: block
+    }
+
+    .row span {
+        min-width: 125px
+    }
+}
+
+@media(max-width:420px) {
+    header {
+        font-size: 10px
+    }
+
+    .questionWide {
+        padding: 18px
+    }
+
+    .option {
+        padding: 12px
+    }
+
+    .stats small {
+        font-size: 9px
+    }
+}
 
 /* Option A: compact vertical metrics column */
-.statsColumn{display:flex;flex-direction:column;width:min(100%,260px);gap:10px;margin:20px 0}.statsColumn>div{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 18px}.statsColumn strong{margin:0;font-size:23px}@media(max-width:800px){.statsColumn{width:100%}}
+.statsColumn {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 260px);
+    gap: 10px;
+    margin: 20px 0
+}
+
+.statsColumn>div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 18px
+}
+
+.statsColumn strong {
+    margin: 0;
+    font-size: 23px
+}
+
+@media(max-width:800px) {
+    .statsColumn {
+        width: 100%
+    }
+}
 
 /* Two-column top row: metrics left, study settings right; questions below full width. */
-.settingsRow{display:grid;grid-template-columns:minmax(185px,245px) minmax(0,1fr);align-items:stretch;gap:22px}.settingsRow .statsColumn{width:100%;margin:0;gap:12px}.settingsRow .statsColumn>div{flex:1;min-height:88px}.settingsRow .settingsCard{min-width:0}.settingsRow .settingsCard select{width:min(100%,240px)}@media(max-width:760px){.settingsRow{grid-template-columns:1fr}.settingsRow .statsColumn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.settingsRow .statsColumn>div{display:block;min-height:0;padding:13px}.settingsRow .statsColumn strong{margin-top:7px}}@media(max-width:420px){.settingsRow .statsColumn strong{font-size:20px}}
+.settingsRow {
+    display: grid;
+    grid-template-columns: minmax(185px, 245px) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 22px
+}
+
+.settingsRow .statsColumn {
+    width: 100%;
+    margin: 0;
+    gap: 12px
+}
+
+.settingsRow .statsColumn>div {
+    flex: 1;
+    min-height: 88px
+}
+
+.settingsRow .settingsCard {
+    min-width: 0
+}
+
+.settingsRow .settingsCard select {
+    width: min(100%, 240px)
+}
+
+@media(max-width:760px) {
+    .settingsRow {
+        grid-template-columns: 1fr
+    }
+
+    .settingsRow .statsColumn {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px
+    }
+
+    .settingsRow .statsColumn>div {
+        display: block;
+        min-height: 0;
+        padding: 13px
+    }
+
+    .settingsRow .statsColumn strong {
+        margin-top: 7px
+    }
+}
+
+@media(max-width:420px) {
+    .settingsRow .statsColumn strong {
+        font-size: 20px
+    }
+}
 
 /* My Progress mirrors the Practice two-column header. */
-.progressLayout{display:flex;flex-direction:column;gap:24px;margin-top:25px}.progressRow{align-items:start}.progressRow .statsColumn>div{min-height:88px}.progressCard{min-width:0}.progressCard .row span{min-width:145px}.progressCard .row{gap:12px}@media(max-width:760px){.progressRow{grid-template-columns:1fr}.progressCard .row span{min-width:120px}}
+.progressLayout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 25px
+}
+
+.progressRow {
+    align-items: start
+}
+
+.progressRow .statsColumn>div {
+    min-height: 88px
+}
+
+.progressCard {
+    min-width: 0
+}
+
+.progressCard .row span {
+    min-width: 145px
+}
+
+.progressCard .row {
+    gap: 12px
+}
+
+@media(max-width:760px) {
+    .progressRow {
+        grid-template-columns: 1fr
+    }
+
+    .progressCard .row span {
+        min-width: 120px
+    }
+}
 
 /* Practice: vertical metrics + study settings on left, large question panel on right. */
-.practiceSideBySide{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);align-items:start;gap:22px}.practiceControls{display:flex;flex-direction:column;gap:16px;min-width:0}.practiceControls .statsColumn{width:100%;margin:0;gap:9px}.practiceControls .statsColumn>div{padding:13px 16px}.practiceControls .settingsCard{padding:22px;min-width:0}.practiceControls .settingsCard>label{display:block;margin:12px 0 5px}.practiceControls .settingsCard select{display:block;width:100%;max-width:none;margin:0 0 12px}.practiceControls .settingsCard>button{display:block;width:100%;margin:9px 0;text-align:center}.practiceSideBySide .questionWide{min-width:0;min-height:600px;padding:clamp(22px,2.5vw,34px)}@media(max-width:950px){.practiceSideBySide{grid-template-columns:minmax(240px,290px) minmax(0,1fr);gap:14px}.practiceControls .settingsCard{padding:18px}}@media(max-width:700px){.practiceSideBySide{grid-template-columns:1fr}.practiceControls .statsColumn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.practiceControls .statsColumn>div{display:block;padding:12px}.practiceControls .statsColumn strong{margin-top:5px}.practiceSideBySide .questionWide{min-height:450px}}
+.practiceSideBySide {
+    display: grid;
+    grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+    align-items: start;
+    gap: 22px
+}
+
+.practiceControls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0
+}
+
+.practiceControls .statsColumn {
+    width: 100%;
+    margin: 0;
+    gap: 9px
+}
+
+.practiceControls .statsColumn>div {
+    padding: 13px 16px
+}
+
+.practiceControls .settingsCard {
+    padding: 22px;
+    min-width: 0
+}
+
+.practiceControls .settingsCard>label {
+    display: block;
+    margin: 12px 0 5px
+}
+
+.practiceControls .settingsCard select {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 12px
+}
+
+.practiceControls .settingsCard>button {
+    display: block;
+    width: 100%;
+    margin: 9px 0;
+    text-align: center
+}
+
+.practiceSideBySide .questionWide {
+    min-width: 0;
+    min-height: 600px;
+    padding: clamp(22px, 2.5vw, 34px)
+}
+
+@media(max-width:950px) {
+    .practiceSideBySide {
+        grid-template-columns: minmax(240px, 290px) minmax(0, 1fr);
+        gap: 14px
+    }
+
+    .practiceControls .settingsCard {
+        padding: 18px
+    }
+}
+
+@media(max-width:700px) {
+    .practiceSideBySide {
+        grid-template-columns: 1fr
+    }
+
+    .practiceControls .statsColumn {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px
+    }
+
+    .practiceControls .statsColumn>div {
+        display: block;
+        padding: 12px
+    }
+
+    .practiceControls .statsColumn strong {
+        margin-top: 5px
+    }
+
+    .practiceSideBySide .questionWide {
+        min-height: 450px
+    }
+}
 
 /* Settings first; question matches the full left-column height. */
-.practiceSideBySide{align-items:stretch}.practiceSideBySide .questionWide{height:100%;min-height:0;align-self:stretch}.practiceControls{height:100%}.practiceControls .statsColumn{flex:1;display:flex;flex-direction:column}.practiceControls .statsColumn>div{flex:1;min-height:65px}@media(max-width:700px){.practiceControls .statsColumn{display:grid;flex:none;grid-template-columns:repeat(3,minmax(0,1fr))}.practiceSideBySide .questionWide{height:auto;min-height:450px}}
+.practiceSideBySide {
+    align-items: stretch
+}
+
+.practiceSideBySide .questionWide {
+    height: 100%;
+    min-height: 0;
+    align-self: stretch
+}
+
+.practiceControls {
+    height: 100%
+}
+
+.practiceControls .statsColumn {
+    flex: 1;
+    display: flex;
+    flex-direction: column
+}
+
+.practiceControls .statsColumn>div {
+    flex: 1;
+    min-height: 65px
+}
+
+@media(max-width:700px) {
+    .practiceControls .statsColumn {
+        display: grid;
+        flex: none;
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+    }
+
+    .practiceSideBySide .questionWide {
+        height: auto;
+        min-height: 450px
+    }
+}
 
 /* Slightly wider navigation sidebar on desktop. */
-@media(min-width:801px){.app>aside{width:280px;flex:0 0 280px}}
+@media(min-width:801px) {
+    .app>aside {
+        width: 280px;
+        flex: 0 0 280px
+    }
+}
